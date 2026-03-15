@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Cổng Nạp Tiền Game</title>
+
+<style>
+
+body{
+background:#0f172a;
+font-family:Arial;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:#1e293b;
+width:380px;
+padding:25px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+h2{
+color:#38bdf8;
+margin-bottom:15px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px 0;
+border-radius:8px;
+border:none;
+font-size:16px;
+}
+
+button{
+background:#22c55e;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.qr{
+width:220px;
+margin-top:15px;
+border-radius:10px;
+}
+
+.info{
+background:#334155;
+padding:8px;
+margin-top:8px;
+border-radius:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>CỔNG NẠP TỔNG </h2>
+
+<input id="user" placeholder="Tên tài khoản của bạn">
+
+<input id="money" placeholder="Nhập số tiền">
+
+<button onclick="nap()">TẠO MÃ NẠP</button>
+
+<div id="result" style="display:none">
+
+<img src="maqr.jpg" class="qr">
+
+<div class="info">
+Tài khoản: <b id="tk"></b>
+</div>
+
+<div class="info">
+Số tiền: <b id="st"></b>
+</div>
+
+<div class="info">
+Nội dung CK: <b id="nd"></b>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function randomCode(){
+return "NAP"+Math.floor(Math.random()*1000000);
+}
+
+function nap(){
+
+let user=document.getElementById("user").value;
+let money=document.getElementById("money").value;
+
+if(user=="" || money==""){
+alert("Nhập đầy đủ thông tin");
+return;
+}
+
+let code=randomCode();
+
+document.getElementById("tk").innerText=user;
+document.getElementById("st").innerText=money;
+document.getElementById("nd").innerText=code;
+
+document.getElementById("result").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
